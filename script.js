@@ -72,9 +72,14 @@ function startMusic(type) {
 
 /* ================= PALETTE ================= */
 const colors = [
-  "#7dd3fc","#38bdf8","#0ea5e9","#818cf8","#a78bfa",
-  "#f472b6","#fb7185","#facc15","#4ade80","#22c55e",
-  "#ffffff","#000000"
+  "#FF6B6B","#FF8E72","#FFA07A","#FFB6A3",
+  "#FFD700","#FFA500","#FF6347","#FF4500",
+  "#FFE4B5","#FFDAB9","#FFE4E1","#FFF0F5",
+  "#DDA0DD","#EE82EE","#DA70D6","#BA55D3",
+  "#9370DB","#8A2BE2","#7B68EE","#6A5ACD",
+  "#87CEEB","#00BFFF","#1E90FF","#0000FF",
+  "#00CED1","#20B2AA","#48D1CC","#7FFFD4",
+  "#00FA9A","#00FF7F","#32CD32","#FFB6C1"
 ];
 
 const palette = document.getElementById("palette");
@@ -102,7 +107,13 @@ canvas.onmousemove = e => {
 
   ctx.fillStyle = currentColor;
   ctx.beginPath();
-  ctx.arc(x, y, 10, 0, Math.PI * 2);
+  ctx.arc(x, y, 12, 0, Math.PI * 2);
+  ctx.fill();
+
+  // добавляем тень для глубины
+  ctx.fillStyle = currentColor + "40";
+  ctx.beginPath();
+  ctx.arc(x + 3, y + 3, 14, 0, Math.PI * 2);
   ctx.fill();
 
   paw(e.clientX, e.clientY);
@@ -159,6 +170,12 @@ images.forEach(src => {
 /* ================= MUSIC CONTROLS ================= */
 const musicToggle = document.getElementById("musicToggle");
 const musicSelect = document.getElementById("musicSelect");
+const clearBtn = document.getElementById("clearBtn");
+
+clearBtn.onclick = () => {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  playColorSound(400);
+};
 
 musicToggle.onclick = () => {
   musicOn = !musicOn;
