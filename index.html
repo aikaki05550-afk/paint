@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Space Coloring Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+  <h1>🌌 Space Coloring 🌌</h1>
+
+  <canvas id="canvas" width="600" height="400"></canvas>
+
+  <div id="animals"></div>
+
+  <div id="palette"></div>
+
+  <div class="controls">
+    <button id="musicToggle">🎵 Music ON</button>
+
+    <select id="musicSelect">
+      <option value="cosmic">🌌 Cosmic Song</option>
+      <option value="space">🚀 Space Drift</option>
+      <option value="dream">🌠 Star Dreams</option>
+      <option value="pulse">🪐 Cosmic Pulse</option>
+      <option value="nebula">🌙 Nebula Sleep</option>
+    </select>
+  </div>
+
+  <div class="piano">
+    <div class="key" data-note="261"></div>
+    <div class="key" data-note="293"></div>
+    <div class="key" data-note="329"></div>
+    <div class="key" data-note="349"></div>
+    <div class="key" data-note="392"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
